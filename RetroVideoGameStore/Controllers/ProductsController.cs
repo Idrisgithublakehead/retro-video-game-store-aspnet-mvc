@@ -11,7 +11,7 @@ using RetroVideoGameStore.Models;
 
 namespace RetroVideoGameStore.Controllers
 {
-    [Authorize(Roles = "Administrator")]
+    //[Authorize(Roles = "Administrator")]
     public class ProductsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -59,12 +59,12 @@ namespace RetroVideoGameStore.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Price,CategoryId,Description")] Product product, IFormFile Photo)
+        public async Task<IActionResult> Create([Bind("Id,Name,Price,CategoryId,Description")] Product product, IFormFile? Photo)
         {
             if (ModelState.IsValid)
             {
                 // Check for and process photo upload
-                if (Photo.Length > 0)
+                if (Photo != null && Photo.Length > 0)
                 {
                     // Get temp location of uploaded file
                     var tempFile = Path.GetTempFileName();
