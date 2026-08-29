@@ -1,0 +1,39 @@
+﻿@model IEnumerable<RetroVideoGameStore.Models.Cart>
+
+@{
+    ViewData["Title"] = "Checkout";
+    double total = 0;
+}
+
+<h1>Checkout</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var subtotal = item.Product.Price * item.Quantity;
+            total += subtotal;
+            <tr>
+                <td>@item.Product.Name</td>
+                <td>@item.Product.Price.ToString("C")</td>
+                <td>@item.Quantity</td>
+                <td>@subtotal.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Total: @total.ToString("C")</h3>
+
+<form asp-action="CheckoutConfirmed" method="post">
+    <button type="submit" class="btn btn-success">Complete Purchase</button>
+    <a asp-action="Cart" class="btn btn-secondary">Back to Cart</a>
+</form>

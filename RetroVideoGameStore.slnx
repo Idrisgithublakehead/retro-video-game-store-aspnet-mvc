@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="RetroVideoGameStore.Tests/RetroVideoGameStore.Tests.csproj" Id="ef74d368-e264-4bb9-befb-9e03ddaf6a1d" />
   <Project Path="RetroVideoGameStore/RetroVideoGameStore.csproj" />
 </Solution>
