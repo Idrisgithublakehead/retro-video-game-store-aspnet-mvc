@@ -94,8 +94,63 @@
             0% { filter: hue-rotate(0deg) brightness(1); }
             100% { filter: hue-rotate(360deg) brightness(1.4); }
         }
+
     </style>
 
+
+
+    
+        <style>
+            /* CRT Scanline Effect Overlay */
+            .crt::after {
+                content: " ";
+                display: block;
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                right: 0;
+                background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+                z-index: 99999;
+                background-size: 100% 2px, 3px 100%;
+                pointer-events: none;
+            }
+
+            .crt-toggle-btn {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 100000;
+                background: #00ffff;
+                color: #000;
+                border: none;
+                padding: 8px 12px;
+                font-weight: bold;
+                border-radius: 4px;
+                cursor: pointer;
+                box-shadow: 0 0 10px #00ffff;
+            }
+        </style>
+
+
+    <button class="crt-toggle-btn" onclick="toggleCRT()">CRT MODE: OFF</button>
+
+    <script>
+        function toggleCRT() {
+            const body = document.body;
+            const btn = document.querySelector('.crt-toggle-btn');
+            body.classList.toggle('crt');
+            if (body.classList.contains('crt')) {
+                btn.textContent = "CRT MODE: ON";
+                btn.style.background = "#ff00ff";
+                btn.style.boxShadow = "0 0 10px #ff00ff";
+            } else {
+                btn.textContent = "CRT MODE: OFF";
+                btn.style.background = "#00ffff";
+                btn.style.boxShadow = "0 0 10px #00ffff";
+            }
+        }
+    </script>
 
 
 
