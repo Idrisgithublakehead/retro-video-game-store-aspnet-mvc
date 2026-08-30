@@ -115,13 +115,6 @@ table a {
 
 
 
-
-
-
-
-
-
-
 table {
     color: #ffffff !important;
     background-color: rgba(20, 20, 35, 0.95) !important;
@@ -139,4 +132,36 @@ tr, th, td {
 table td:first-child a, table th, table td {
     color: #00ffff !important;
     font-weight: bold;
+}
+
+
+
+
+
+ /* HOVER ANIMATION FOR ALL BOXES*/
+a, button, .btn, tr, main, .navbar-brand, .nav-link {
+    transition: all 0.25s ease-in-out;
+}
+
+    a:hover, .nav-link:hover, .navbar-brand:hover {
+        color: #00ffff !important;
+        text-shadow: 0 0 8px #00ffff, 0 0 18px #00ffff;
+    }
+
+    
+    .btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 0 15px #ff00ff, 0 0 25px #ff00ff !important;
+    }
+
+
+tbody tr:hover {
+    background-color: rgba(0, 255, 255, 0.15) !important;
+    box-shadow: inset 4px 0 0 #00ffff;
+}
+
+
+main:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.35);
+    border-color: rgba(0, 255, 255, 0.6);
 }
