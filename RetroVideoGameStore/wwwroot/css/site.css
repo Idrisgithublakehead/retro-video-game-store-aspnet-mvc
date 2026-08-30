@@ -1,24 +1,23 @@
 /* Bootstrap variables */
-
 :root {
-    /* Main theme color */
-    --bs-primary: #ff2a2a;
-    /* Colour of headings */
-    --bs-heading-color: #ff2a2a
+    --bs-primary: #00ffff; /* Neon cyan for primary theme elements */
+    --bs-heading-color: #00ffff;
 }
+
 /* Map link colour to main theme colour */
 a {
     color: var(--bs-primary);
-}
-/* Map primary button colours to main theme colour */
-.btn-primary {
-    --bs-btn-bg: var(--bs-primary);
-    --bs-btn-border-color: var(--bs-primary);
-    --bs-btn-hover-bg: #cd2121;
-    --bs-btn-hover-border-color: #cd2121;
-    --bs-btn-active-bg: #ff9595;
+    font-weight: bold;
 }
 
+/* Map primary button colours */
+.btn-primary {
+    --bs-btn-bg: #ff00ff;
+    --bs-btn-border-color: #ff00ff;
+    --bs-btn-hover-bg: #d900d9;
+    --bs-btn-hover-border-color: #d900d9;
+    --bs-btn-active-bg: #ff95ff;
+}
 
 html {
     font-size: 14px;
@@ -32,10 +31,6 @@ html {
     html {
         font-size: 16px;
     }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 body {
@@ -54,34 +49,94 @@ body {
     color: #ffffff;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-    color: var(--bs-secondary-color);
-    text-align: end;
+/* Bold and brighten all main headings */
+h1, h2, h3, h4, h5, h6, .text-danger {
+    color: #00ffff !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-    text-align: start;
+/* Fix navbar background and text */
+header nav, .navbar {
+    background-color: rgba(10, 10, 20, 0.85) !important;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
 }
+
+.navbar-brand, .navbar-nav .nav-link {
+    color: #ff00ff !important;
+    font-weight: bold;
+}
+
+/* Main content container wrapper */
+main {
+    background-color: rgba(15, 15, 25, 0.85);
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 25px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 0, 255, 0.3);
+}
+
+/* Transform white table backgrounds into dark arcade theme panels */
+table {
+    color: #ffffff !important;
+    background-color: rgba(25, 25, 40, 0.9) !important;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    color: #ffffff !important;
+    border-color: rgba(0, 255, 255, 0.15) !important;
+}
+
+thead {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #00ffff !important;
+}
+
+/* Table action links (Edit, Details, Delete) */
+table a {
+    color: #ff00ff !important;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+    table a:hover {
+        color: #00ffff !important;
+        text-decoration: underline;
+    }
 
 /* Resize product image for thumbnails */
 .img-thumb {
     width: 75px;
 }
 
-/* Fix navbar background and text so it sits cleanly over the wallpaper */
-header nav, .navbar {
-    background-color: rgba(0, 0, 0, 0.7) !important;
+
+
+
+
+
+
+
+
+
+
+table {
+    color: #ffffff !important;
+    background-color: rgba(20, 20, 35, 0.95) !important;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
-.navbar-brand, .navbar-nav .nav-link {
-    color: #ff00ff !important;
+tr, th, td {
+    color: #ffffff !important;
+    background-color: transparent !important;
+    border-color: rgba(0, 255, 255, 0.2) !important;
 }
 
-/* Add a clean dark translucent panel behind main content across all pages for text readability */
-main {
-    background-color: rgba(0, 0, 0, 0.75);
-    padding: 25px;
-    border-radius: 10px;
-    margin-top: 20px;
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+
+table td:first-child a, table th, table td {
+    color: #00ffff !important;
+    font-weight: bold;
 }
